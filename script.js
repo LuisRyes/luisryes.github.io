@@ -82,5 +82,65 @@ if (viewer && typeof viewer.showModal === 'function') {
   viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
 }
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Números que cuentan desde 0 cuando aparecen en pantalla (Sobre mí)
+const counters = document.querySelectorAll('[data-count]');
+if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
+  const finalText = (el) => (el.dataset.prefix || '') + el.dataset.count;
+  const run = (el) => {
+    if (el.dataset.started) return;
+    el.dataset.started = '1';
+    const target = Number(el.dataset.count);
+    const prefix = el.dataset.prefix || '';
+    const duration = 1400;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = prefix + Math.round(target * eased);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    // Seguro: si la pestaña está en segundo plano y no hay frames, poner el valor final
+    setTimeout(() => { el.textContent = finalText(el); }, duration + 200);
+  };
+  // Seguro general: ningún número se queda en 0 más de 4 s
+  setTimeout(() => counters.forEach((el) => { if (!el.dataset.started) el.textContent = finalText(el); }), 4000);
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      counterIO.unobserve(entry.target);
+      setTimeout(() => run(entry.target), 250);
+    });
+  }, { threshold: 0.6 });
+  counters.forEach((el) => {
+    el.textContent = (el.dataset.prefix || '') + '0';
+    counterIO.observe(el);
+  });
+}
+
+// Línea de tiempo que se llena conforme bajas (Currículum)
+const timeline = document.querySelector('.timeline');
+if (timeline && !reduceMotion) {
+  const items = [...timeline.querySelectorAll('.timeline__item')];
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const mark = window.innerHeight * 0.6; // punto de la pantalla que "dibuja"
+    const r = timeline.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (mark - r.top) / r.height));
+    timeline.style.setProperty('--p', p.toFixed(3));
+    items.forEach((it) => {
+      const dot = it.getBoundingClientRect().top + 12;
+      it.classList.toggle('is-lit', dot < mark);
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+}
+
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();

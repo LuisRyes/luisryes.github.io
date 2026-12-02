@@ -461,8 +461,24 @@ a:focus-visible, button:focus-visible {
   background: var(--paper-2); border: 2px solid var(--accent);
   transition: background .25s;
 }
-.timeline__item:first-child::before { background: var(--accent); }
-.timeline__item:hover::before { background: var(--accent); }
+/* Línea que se llena con el scroll (--p va de 0 a 1, lo pone script.js) */
+.timeline { --p: 1; }
+.js .timeline { --p: 0; }
+.timeline::after {
+  content: ""; position: absolute; left: 9.5rem; top: .6rem; bottom: .6rem;
+  width: 2px; margin-left: -.5px; background: var(--accent);
+  transform: scaleY(var(--p)); transform-origin: top;
+  transition: transform .15s linear;
+}
+.timeline__item::before { z-index: 1; transition: background .3s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease); }
+html:not(.js) .timeline__item::before,
+.timeline__item.is-lit::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.timeline__item.is-lit::before { transform: scale(1.15); }
+.timeline__date { transition: color .3s; }
+.timeline__item.is-lit .timeline__date { color: var(--accent); }
 
 .timeline__date { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin: .2rem 0 0; text-align: right; }
 .timeline__item h4, .edu h4 { font-family: var(--serif); font-size: 1.35rem; letter-spacing: -.01em; }
@@ -536,6 +552,29 @@ a:focus-visible, button:focus-visible {
 .art-nodes .art-dot { fill: var(--accent); }
 .art-bars rect { fill: var(--muted); opacity: .28; }
 .art-bars .art-bar--hi { fill: var(--accent); opacity: 1; }
+
+/* Gráficas que se arman cuando la tarjeta entra en pantalla (.is-in lo pone script.js) */
+.art-line[pathLength], .art-edges line { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.art-area, .art-line--muted, .art-dot, .art-nodes circle, .art-bars rect {
+  transform-box: fill-box;
+}
+.art-nodes circle, .art-dot { transform-origin: center; }
+.art-bars rect { transform-origin: bottom; }
+
+.js .project .art-line[pathLength] { stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease) .25s; }
+.js .project .art-edges line { stroke-dashoffset: 1; transition: stroke-dashoffset .6s var(--ease); transition-delay: calc(.35s + var(--i) * .12s); }
+.js .project .art-area { opacity: 0; transition: opacity 1s var(--ease) .9s; }
+.js .project .art-line--muted { opacity: 0; transition: opacity .8s var(--ease) .5s; }
+.js .project .art-dot { transform: scale(0); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) 1.6s; }
+.js .project .art-nodes circle { transform: scale(0); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(.2s + var(--i) * .12s); }
+.js .project .art-bars rect { transform: scaleY(0); transition: transform .7s var(--ease); transition-delay: calc(.2s + var(--i) * .08s); }
+
+.js .project.is-in .art-line[pathLength], .js .project.is-in .art-edges line { stroke-dashoffset: 0; }
+.js .project.is-in .art-area { opacity: .18; }
+.js .project--feature.is-in .art-area { opacity: .14; }
+.js .project.is-in .art-line--muted { opacity: .7; }
+.js .project.is-in .art-dot, .js .project.is-in .art-nodes circle { transform: none; }
+.js .project.is-in .art-bars rect { transform: none; }
 
 .project__body { padding: 1.6rem 1.75rem 1.75rem; display: flex; flex-direction: column; flex: 1; }
 .project--feature .project__body { padding: clamp(1.75rem, 4vw, 3rem); justify-content: center; }
@@ -647,6 +686,14 @@ a:focus-visible, button:focus-visible {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .ticker__track, .js .hero__chart-line { animation: none; stroke-dashoffset: 0; }
+  /* Sin animaciones: gráficas completas y línea de tiempo llena desde el inicio */
+  .js .timeline { --p: 1; }
+  .js .timeline__item::before { background: var(--accent); }
+  .timeline::after, .timeline__item::before { transition: none; }
+  .js .project .art-line[pathLength], .js .project .art-edges line { stroke-dashoffset: 0; transition: none; }
+  .js .project .art-area { opacity: .18; transition: none; }
+  .js .project .art-line--muted { opacity: .7; transition: none; }
+  .js .project .art-dot, .js .project .art-nodes circle, .js .project .art-bars rect { transform: none; transition: none; }
   .portrait:hover .portrait__frame img, .project:hover { transform: none; }
 }
 
@@ -695,7 +742,7 @@ a:focus-visible, button:focus-visible {
   .stats__item + .stats__item { padding-left: .75rem; }
   .stats dt { font-size: .78rem; }
 
-  .timeline::before { left: 5px; }
+  .timeline::before, .timeline::after { left: 5px; }
   .timeline__item { grid-template-columns: 1fr; gap: .25rem; padding-left: 1.75rem; }
   .timeline__item::before { left: 0; }
   .timeline__date { text-align: left; margin: 0; }

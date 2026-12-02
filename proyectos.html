@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -54,7 +54,7 @@
             <article class="project project--feature reveal">
               <svg class="project__art" viewBox="0 0 400 200" aria-hidden="true">
                 <path class="art-area" d="M0 170 L50 150 L100 158 L150 120 L200 128 L250 90 L300 100 L350 60 L400 48 L400 200 L0 200 Z"/>
-                <path class="art-line" d="M0 170 L50 150 L100 158 L150 120 L200 128 L250 90 L300 100 L350 60 L400 48"/>
+                <path class="art-line" pathLength="1" d="M0 170 L50 150 L100 158 L150 120 L200 128 L250 90 L300 100 L350 60 L400 48"/>
                 <path class="art-line art-line--muted" d="M0 160 L50 162 L100 140 L150 146 L200 132 L250 136 L300 118 L350 122 L400 104"/>
                 <circle class="art-dot" cx="350" cy="60" r="5"/>
               </svg>
@@ -70,15 +70,15 @@
             <article class="project reveal">
               <svg class="project__art" viewBox="0 0 400 200" aria-hidden="true">
                 <g class="art-edges">
-                  <line x1="60" y1="140" x2="140" y2="70"/><line x1="60" y1="140" x2="170" y2="150"/>
-                  <line x1="140" y1="70" x2="250" y2="60"/><line x1="170" y1="150" x2="250" y2="60"/>
-                  <line x1="170" y1="150" x2="290" y2="140"/><line x1="250" y1="60" x2="340" y2="100"/>
-                  <line x1="290" y1="140" x2="340" y2="100"/>
+                  <line pathLength="1" style="--i:0" x1="60" y1="140" x2="140" y2="70"/><line pathLength="1" style="--i:1" x1="60" y1="140" x2="170" y2="150"/>
+                  <line pathLength="1" style="--i:2" x1="140" y1="70" x2="250" y2="60"/><line pathLength="1" style="--i:3" x1="170" y1="150" x2="250" y2="60"/>
+                  <line pathLength="1" style="--i:4" x1="170" y1="150" x2="290" y2="140"/><line pathLength="1" style="--i:5" x1="250" y1="60" x2="340" y2="100"/>
+                  <line pathLength="1" style="--i:6" x1="290" y1="140" x2="340" y2="100"/>
                 </g>
                 <g class="art-nodes">
-                  <circle cx="60" cy="140" r="9"/><circle cx="140" cy="70" r="9"/><circle cx="170" cy="150" r="9"/>
-                  <circle cx="250" cy="60" r="9"/><circle cx="290" cy="140" r="9"/>
-                  <circle class="art-dot" cx="340" cy="100" r="11"/>
+                  <circle style="--i:0" cx="60" cy="140" r="9"/><circle style="--i:1" cx="140" cy="70" r="9"/><circle style="--i:2" cx="170" cy="150" r="9"/>
+                  <circle style="--i:3" cx="250" cy="60" r="9"/><circle style="--i:4" cx="290" cy="140" r="9"/>
+                  <circle style="--i:5" class="art-dot" cx="340" cy="100" r="11"/>
                 </g>
               </svg>
               <div class="project__body">
@@ -93,12 +93,12 @@
             <article class="project reveal">
               <svg class="project__art" viewBox="0 0 400 200" aria-hidden="true">
                 <g class="art-bars">
-                  <rect x="40" y="90" width="26" height="90" rx="4"/><rect x="84" y="70" width="26" height="110" rx="4"/>
-                  <rect x="128" y="110" width="26" height="70" rx="4"/><rect x="172" y="60" width="26" height="120" rx="4"/>
-                  <rect x="216" y="120" width="26" height="60" rx="4"/><rect x="260" y="80" width="26" height="100" rx="4"/>
-                  <rect class="art-bar--hi" x="304" y="50" width="26" height="130" rx="4"/>
+                  <rect style="--i:0" x="40" y="90" width="26" height="90" rx="4"/><rect style="--i:1" x="84" y="70" width="26" height="110" rx="4"/>
+                  <rect style="--i:2" x="128" y="110" width="26" height="70" rx="4"/><rect style="--i:3" x="172" y="60" width="26" height="120" rx="4"/>
+                  <rect style="--i:4" x="216" y="120" width="26" height="60" rx="4"/><rect style="--i:5" x="260" y="80" width="26" height="100" rx="4"/>
+                  <rect style="--i:6" class="art-bar--hi" x="304" y="50" width="26" height="130" rx="4"/>
                 </g>
-                <path class="art-line" d="M30 130 C 90 60, 150 150, 210 100 S 320 60, 370 80"/>
+                <path class="art-line" pathLength="1" d="M30 130 C 90 60, 150 150, 210 100 S 320 60, 370 80"/>
               </svg>
               <div class="project__body">
                 <p class="project__tag">Impacto social · Estadística</p>
@@ -123,6 +123,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
