@@ -129,7 +129,7 @@ a:focus-visible, button:focus-visible {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(3rem, 7vw, 6rem) 0 clamp(4.5rem, 9vw, 7.5rem);
+  padding: clamp(1.5rem, 3.5vh, 2.75rem) 0 clamp(2.5rem, 6vh, 4rem);
 }
 
 .hero__grid-bg {
@@ -183,7 +183,7 @@ a:focus-visible, button:focus-visible {
   font-size: clamp(2.9rem, 7.4vw, 6rem);
   line-height: .98;
   letter-spacing: -.035em;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
   font-variation-settings: "opsz" 144;
 }
 .hero__title em {
@@ -226,7 +226,13 @@ a:focus-visible, button:focus-visible {
 .link-arrow:hover { color: var(--accent); background-size: 40% 1px; }
 
 /* Retrato */
-.portrait { position: relative; margin: 0 0 2.75rem; justify-self: end; width: 100%; max-width: 420px; }
+/* El alto de la foto se ajusta a la pantalla para que el inicio y el ticker
+   quepan juntos sin hacer scroll (header + paddings + etiqueta + ticker ≈ 290px). */
+.portrait {
+  position: relative; margin: 0 0 2.75rem; justify-self: end; width: 100%;
+  max-width: min(420px, calc((100vh - 290px) * .8));
+  max-width: min(420px, calc((100dvh - 290px) * .8));
+}
 .portrait::before {
   content: "";
   position: absolute; inset: 0;
