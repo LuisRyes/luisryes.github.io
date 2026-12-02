@@ -48,4 +48,22 @@ if ('IntersectionObserver' in window) {
   reveals.forEach((el) => el.classList.add('is-in'));
 }
 
+// Respaldo: si el observer no se dispara (saltos con anclas, scroll muy rápido,
+// navegadores raros), mostrar todo lo que ya está en pantalla o arriba de ella.
+let ticking = false;
+function revealVisible() {
+  ticking = false;
+  const limit = window.innerHeight * 0.95;
+  document.querySelectorAll('.reveal:not(.is-in)').forEach((el) => {
+    if (el.getBoundingClientRect().top < limit) el.classList.add('is-in');
+  });
+}
+window.addEventListener('scroll', () => {
+  if (!ticking) { ticking = true; requestAnimationFrame(revealVisible); }
+}, { passive: true });
+window.addEventListener('load', revealVisible);
+window.addEventListener('hashchange', () => setTimeout(revealVisible, 50));
+// Último seguro: nada se queda invisible más de 4 s después de cargar.
+setTimeout(() => reveals.forEach((el) => el.classList.add('is-in')), 4000);
+
 document.getElementById('year').textContent = new Date().getFullYear();
