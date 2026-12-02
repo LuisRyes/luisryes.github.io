@@ -34,22 +34,12 @@ if ('IntersectionObserver' in window) {
     el.style.setProperty('--d', `${Math.min(siblings.indexOf(el), 4) * 0.08}s`);
     io.observe(el);
   });
-
-  // Marcar la sección activa en el menú
-  const links = [...menu.querySelectorAll('a[href^="#"]')];
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${entry.target.id}`));
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
 } else {
   reveals.forEach((el) => el.classList.add('is-in'));
 }
 
-// Respaldo: si el observer no se dispara (saltos con anclas, scroll muy rápido,
-// navegadores raros), mostrar todo lo que ya está en pantalla o arriba de ella.
+// Respaldo: si el observer no se dispara (scroll muy rápido, navegadores raros),
+// mostrar todo lo que ya está en pantalla o arriba de ella.
 let ticking = false;
 function revealVisible() {
   ticking = false;
@@ -62,8 +52,35 @@ window.addEventListener('scroll', () => {
   if (!ticking) { ticking = true; requestAnimationFrame(revealVisible); }
 }, { passive: true });
 window.addEventListener('load', revealVisible);
-window.addEventListener('hashchange', () => setTimeout(revealVisible, 50));
 // Último seguro: nada se queda invisible más de 4 s después de cargar.
 setTimeout(() => reveals.forEach((el) => el.classList.add('is-in')), 4000);
 
-document.getElementById('year').textContent = new Date().getFullYear();
+// Visor de certificados: abre la imagen en grande dentro de la página.
+// Si el navegador no soporta <dialog>, el link abre el PDF normalmente.
+const viewer = document.getElementById('viewer');
+if (viewer && typeof viewer.showModal === 'function') {
+  const vImg = document.getElementById('viewer-img');
+  const vTitle = document.getElementById('viewer-title');
+  const vPdf = document.getElementById('viewer-pdf');
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[data-cert]');
+    if (!link) return;
+    e.preventDefault();
+    const name = link.querySelector('.certs__name')?.textContent
+      || link.closest('li')?.querySelector('span:not(.mono)')?.firstChild?.textContent
+      || 'Certificado';
+    vTitle.textContent = name.trim();
+    vImg.src = link.dataset.cert;
+    vImg.alt = `Certificado: ${name.trim()}`;
+    vPdf.href = link.getAttribute('href');
+    viewer.showModal();
+  });
+
+  viewer.querySelector('.viewer__close').addEventListener('click', () => viewer.close());
+  // Cerrar al hacer clic fuera de la tarjeta
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+}
+
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();

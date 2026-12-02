@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyectos · Luis Fernando Reyes Altamirano</title>
+  <meta name="description" content="Proyectos de datos y finanzas en los que ha colaborado Luis Fernando Reyes Altamirano con DataLab ITAM.">
+  <meta property="og:title" content="Luis Fernando Reyes Altamirano">
+  <meta property="og:description" content="Dirección Financiera y Ciencia de Datos en el ITAM. Currículum, proyectos y contacto.">
+  <meta property="og:image" content="img/foto.jpg">
+  <meta name="theme-color" content="#f6f3ec">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e5a45'/%3E%3Cpath d='M14 46 L26 32 L36 38 L50 18' fill='none' stroke='%23f6f3ec' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Principal">
+      <a class="nav__brand" href="index.html" aria-label="Inicio">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><path d="M14 46 L26 32 L36 38 L50 18"/></svg>
+        <span>Luis F. Reyes</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span>
+        <span class="sr-only">Abrir menú</span>
+      </button>
+      <ul class="nav__links" id="menu">
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="curriculum.html">Currículum</a></li>
+        <li><a href="proyectos.html" aria-current="page">Proyectos</a></li>
+        <li><a class="nav__cta" href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" class="page">
+
+    <!-- ============ PROYECTOS ============ -->
+    <section class="section" id="proyectos">
+      <div class="wrap section__layout">
+        <header class="section__head reveal">
+          <span class="section__num">03</span>
+          <h2>Proyectos</h2>
+        </header>
+
+        <div class="section__body">
+          <p class="section__intro reveal">Proyectos en los que he colaborado con DataLab ITAM.</p>
+
+          <div class="projects">
+            <article class="project project--feature reveal">
+              <svg class="project__art" viewBox="0 0 400 200" aria-hidden="true">
+                <path class="art-area" d="M0 170 L50 150 L100 158 L150 120 L200 128 L250 90 L300 100 L350 60 L400 48 L400 200 L0 200 Z"/>
+                <path class="art-line" d="M0 170 L50 150 L100 158 L150 120 L200 128 L250 90 L300 100 L350 60 L400 48"/>
+                <path class="art-line art-line--muted" d="M0 160 L50 162 L100 140 L150 146 L200 132 L250 136 L300 118 L350 122 L400 104"/>
+                <circle class="art-dot" cx="350" cy="60" r="5"/>
+              </svg>
+              <div class="project__body">
+                <p class="project__tag">Finanzas · Datos</p>
+                <h3>Análisis de portafolios de inversión</h3>
+                <p>Herramientas para analizar cómo se comportan distintos portafolios de inversión y comparar su riesgo y rendimiento.</p>
+                <!-- TODO: link al repositorio o demo del proyecto -->
+                <span class="project__link project__link--pending">Link próximamente</span>
+              </div>
+            </article>
+
+            <article class="project reveal">
+              <svg class="project__art" viewBox="0 0 400 200" aria-hidden="true">
+                <g class="art-edges">
+                  <line x1="60" y1="140" x2="140" y2="70"/><line x1="60" y1="140" x2="170" y2="150"/>
+                  <line x1="140" y1="70" x2="250" y2="60"/><line x1="170" y1="150" x2="250" y2="60"/>
+                  <line x1="170" y1="150" x2="290" y2="140"/><line x1="250" y1="60" x2="340" y2="100"/>
+                  <line x1="290" y1="140" x2="340" y2="100"/>
+                </g>
+                <g class="art-nodes">
+                  <circle cx="60" cy="140" r="9"/><circle cx="140" cy="70" r="9"/><circle cx="170" cy="150" r="9"/>
+                  <circle cx="250" cy="60" r="9"/><circle cx="290" cy="140" r="9"/>
+                  <circle class="art-dot" cx="340" cy="100" r="11"/>
+                </g>
+              </svg>
+              <div class="project__body">
+                <p class="project__tag">Grafos · Optimización</p>
+                <h3>Secuencia de materias con grafos</h3>
+                <p>Un modelo de grafos que representa las materias y sus requisitos para sugerir un orden adecuado para cursarlas.</p>
+                <!-- TODO: link al repositorio o demo del proyecto -->
+                <span class="project__link project__link--pending">Link próximamente</span>
+              </div>
+            </article>
+
+            <article class="project reveal">
+              <svg class="project__art" viewBox="0 0 400 200" aria-hidden="true">
+                <g class="art-bars">
+                  <rect x="40" y="90" width="26" height="90" rx="4"/><rect x="84" y="70" width="26" height="110" rx="4"/>
+                  <rect x="128" y="110" width="26" height="70" rx="4"/><rect x="172" y="60" width="26" height="120" rx="4"/>
+                  <rect x="216" y="120" width="26" height="60" rx="4"/><rect x="260" y="80" width="26" height="100" rx="4"/>
+                  <rect class="art-bar--hi" x="304" y="50" width="26" height="130" rx="4"/>
+                </g>
+                <path class="art-line" d="M30 130 C 90 60, 150 150, 210 100 S 320 60, 370 80"/>
+              </svg>
+              <div class="project__body">
+                <p class="project__tag">Impacto social · Estadística</p>
+                <h3>Patrones de sueño en el ITAM</h3>
+                <p>Estudio sobre los hábitos de sueño de los estudiantes del ITAM y su relación con la vida académica.</p>
+                <!-- TODO: link al repositorio, reporte o demo del proyecto -->
+                <span class="project__link project__link--pending">Link próximamente</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wrap pager" aria-label="Páginas">
+      <a class="pager__link" href="curriculum.html"><span class="pager__dir">← Anterior</span><span class="pager__label">Currículum</span></a>
+      <a class="pager__link pager__link--next" href="contacto.html"><span class="pager__dir">Siguiente →</span><span class="pager__label">Contacto</span></a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>© <span id="year">2026</span> Luis Fernando Reyes Altamirano</p>
+      <a href="#contenido">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js?v=7"></script>
+</body>
+</html>

@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=8">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <a class="skip" href="#sobre-mi">Saltar al contenido</a>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header">
     <nav class="nav" aria-label="Principal">
-      <a class="nav__brand" href="#inicio" aria-label="Inicio">
+      <a class="nav__brand" href="index.html" aria-label="Inicio">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><path d="M14 46 L26 32 L36 38 L50 18"/></svg>
         <span>Luis F. Reyes</span>
       </a>
@@ -30,15 +30,15 @@
         <span class="sr-only">Abrir menú</span>
       </button>
       <ul class="nav__links" id="menu">
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#curriculum">Currículum</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a class="nav__cta" href="#contacto">Contacto</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="curriculum.html">Currículum</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a class="nav__cta" href="contacto.html">Contacto</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
 
     <!-- ============ INICIO ============ -->
     <section class="hero" id="inicio">
@@ -61,8 +61,8 @@
             código para entender mejor cómo se mueve el dinero.
           </p>
           <div class="hero__actions reveal">
-            <a class="btn btn--primary" href="#proyectos">Ver proyectos <span aria-hidden="true">→</span></a>
-            <a class="link-arrow" href="#curriculum">Leer currículum</a>
+            <a class="btn btn--primary" href="proyectos.html">Ver proyectos <span aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="curriculum.html">Leer currículum</a>
           </div>
         </div>
 
@@ -87,260 +87,36 @@
       </div>
     </div>
 
-    <!-- ============ SOBRE MÍ ============ -->
-    <section class="section" id="sobre-mi">
-      <div class="wrap section__layout">
-        <header class="section__head reveal">
-          <span class="section__num">01</span>
-          <h2>Sobre mí</h2>
-        </header>
-
-        <div class="section__body">
-          <p class="about__quote reveal">
-            Dos carreras, un mismo interés: <em>que los números cuenten algo útil.</em>
-          </p>
-          <div class="about__text reveal">
-            <p>
-              Llevo dos licenciaturas en paralelo en el ITAM: Dirección Financiera
-              desde 2023 y Ciencia de Datos desde 2024. Hoy presido DataLab ITAM,
-              el grupo estudiantil donde armamos proyectos de datos con equipos
-              de distintas carreras, y doy laboratorios de Fundamentos de Finanzas.
-            </p>
-            <p>
-              Dar clase me enseñó a explicar cosas complicadas sin rodeos, y
-              DataLab a coordinar gente para que los proyectos salgan a tiempo.
-            </p>
-            <!-- TODO: si Luis quiere, reemplazar estos párrafos por un "sobre mí" escrito por él (2-3 líneas). -->
-          </div>
-
-          <dl class="stats reveal">
-            <div class="stats__item"><dt>Licenciaturas en curso</dt><dd>2</dd></div>
-            <div class="stats__item"><dt>Reconocimientos académicos</dt><dd>4</dd></div>
-            <div class="stats__item"><dt>Inglés · Cambridge</dt><dd>B2</dd></div>
-          </dl>
-
-          <div class="offduty reveal">
-            <span class="offduty__label">Fuera del aula</span>
-            <ul class="chips">
-              <li>Fútbol</li><li>Muay Thai</li><li>MMA</li><li>Gimnasio</li><li>Correr</li>
-            </ul>
-          </div>
-
-          <div class="gallery">
-            <figure class="gallery__item reveal">
-              <img src="img/globos.jpg" alt="Luis Fernando en un campo al amanecer con globos aerostáticos en el cielo" width="720" height="960" loading="lazy">
-              <figcaption>Festival de globos aerostáticos</figcaption>
-            </figure>
-            <figure class="gallery__item gallery__item--offset reveal">
-              <img src="img/tortugas.jpg" alt="Luis Fernando en la playa sosteniendo una canasta con crías de tortuga" width="720" height="960" loading="lazy">
-              <figcaption>Liberación de tortugas</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CURRÍCULUM ============ -->
-    <section class="section section--tint" id="curriculum">
-      <div class="wrap section__layout">
-        <header class="section__head reveal">
-          <span class="section__num">02</span>
-          <h2>Currículum</h2>
-        </header>
-
-        <div class="section__body">
-
-          <!-- Experiencia -->
-          <h3 class="subhead reveal">Experiencia</h3>
-          <ol class="timeline">
-            <li class="timeline__item reveal">
-              <p class="timeline__date">Ene 2026 — hoy</p>
-              <div>
-                <h4>Instructor de Laboratorio</h4>
-                <p class="timeline__org">ITAM · Laboratorios de Fundamentos de Finanzas</p>
-                <ul>
-                  <li>Doy laboratorios sobre valuación de activos, conversión de tasas y cálculo de bonos, aterrizando los conceptos en ejercicios prácticos.</li>
-                  <li>Resuelvo dudas técnicas del grupo para que todos dominen la valuación de bonos y acciones.</li>
-                </ul>
-              </div>
-            </li>
-            <li class="timeline__item reveal">
-              <p class="timeline__date">Ago 2025 — hoy</p>
-              <div>
-                <h4>Presidente</h4>
-                <p class="timeline__org">DataLab ITAM</p>
-                <ul>
-                  <li>Dirijo la mesa directiva y coordino equipos multidisciplinarios con flujos ágiles para entregar los proyectos a tiempo.</li>
-                </ul>
-              </div>
-            </li>
-            <li class="timeline__item reveal">
-              <p class="timeline__date">Feb 2025 — hoy</p>
-              <div>
-                <h4>Desarrollador de Proyectos</h4>
-                <p class="timeline__org">DataLab ITAM</p>
-                <ul>
-                  <li>Colaboro en herramientas para análisis de portafolios de inversión, modelos de grafos para la secuencia de materias y un estudio sobre patrones de sueño de estudiantes del ITAM.</li>
-                </ul>
-              </div>
-            </li>
-            <li class="timeline__item reveal">
-              <p class="timeline__date">Jun — Jul 2024</p>
-              <div>
-                <h4>Asistente de Proyecto</h4>
-                <p class="timeline__org">Oficina ExITAM</p>
-                <ul>
-                  <li>Participé en campañas telefónicas para actualizar la base de datos de egresados.</li>
-                  <li>Capturé y validé información en sistemas internos para mantener los registros confiables.</li>
-                </ul>
-              </div>
-            </li>
-          </ol>
-
-          <!-- Educación -->
-          <h3 class="subhead reveal">Educación</h3>
-          <div class="edu reveal">
-            <div class="edu__school">
-              <h4>Instituto Tecnológico Autónomo de México</h4>
-              <p class="timeline__org">ITAM · Ciudad de México</p>
-            </div>
-            <ul class="edu__programs">
-              <li><span>Lic. en Dirección Financiera</span><span class="mono">ago 2023 — hoy</span></li>
-              <li><span>Lic. en Ciencia de Datos</span><span class="mono">ene 2024 — hoy</span></li>
-            </ul>
-          </div>
-
-          <div class="honors">
-            <div class="honors__col reveal">
-              <h3 class="subhead">Reconocimientos</h3>
-              <ul class="ledger">
-                <li><span class="mono">2026</span><span>Mejores Promedios, Departamento de Negocios ITAM</span></li>
-                <li><span class="mono">2023</span><span>Medalla de Bronce, Olimpiada de Economía y Finanzas</span></li>
-                <li><span class="mono">2022</span><span>Medalla de Plata, Olimpiada de Economía y Finanzas</span></li>
-                <li><span class="mono">2022</span><span>Primer lugar, Math Fest ITAM</span></li>
-              </ul>
-            </div>
-            <div class="honors__col reveal">
-              <h3 class="subhead">Cursos y certificados</h3>
-              <ul class="ledger">
-                <li><span class="mono">2026</span><span>Intermediate Docker<small class="ledger__meta">DataCamp · 4 h · <a class="cert" href="certificados/datacamp-intermediate-docker.pdf" target="_blank" rel="noopener">Ver certificado ↗</a></small></span></li>
-                <li><span class="mono">2026</span><span>Introduction to Docker<small class="ledger__meta">DataCamp · 4 h · <a class="cert" href="certificados/datacamp-intro-docker.pdf" target="_blank" rel="noopener">Ver certificado ↗</a></small></span></li>
-                <li><span class="mono">2026</span><span>Intermediate Git<small class="ledger__meta">DataCamp · 2 h · <a class="cert" href="certificados/datacamp-intermediate-git.pdf" target="_blank" rel="noopener">Ver certificado ↗</a></small></span></li>
-                <li><span class="mono">2026</span><span>Introduction to Git<small class="ledger__meta">DataCamp · 2 h · <a class="cert" href="certificados/datacamp-intro-git.pdf" target="_blank" rel="noopener">Ver certificado ↗</a></small></span></li>
-                <li><span class="mono">2025</span><span>Gestión de Proyectos y Fundamentos de Agile<small class="ledger__meta">Santander Open Academy</small></span></li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Habilidades -->
-          <h3 class="subhead reveal">Habilidades</h3>
-          <div class="skills reveal">
-            <div class="skills__row">
-              <span class="skills__label">Programación y datos</span>
-              <ul class="chips chips--solid"><li>Python</li><li>Java</li><li>SQL</li><li>HTML</li><li>Docker</li><li>Git</li></ul>
-            </div>
-            <div class="skills__row">
-              <span class="skills__label">Finanzas</span>
-              <ul class="chips chips--solid"><li>Valuación de bonos</li><li>Valuación de acciones</li><li>Conversión de tasas</li><li>Análisis de portafolios</li></ul>
-            </div>
-            <div class="skills__row">
-              <span class="skills__label">Idiomas</span>
-              <ul class="chips chips--solid"><li>Español · nativo</li><li>Inglés · B2 Cambridge</li></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROYECTOS ============ -->
-    <section class="section" id="proyectos">
-      <div class="wrap section__layout">
-        <header class="section__head reveal">
-          <span class="section__num">03</span>
-          <h2>Proyectos</h2>
-        </header>
-
-        <div class="section__body">
-          <p class="section__intro reveal">Proyectos en los que he colaborado con DataLab ITAM.</p>
-
-          <div class="projects">
-            <article class="project project--feature reveal">
-              <svg class="project__art" viewBox="0 0 400 200" aria-hidden="true">
-                <path class="art-area" d="M0 170 L50 150 L100 158 L150 120 L200 128 L250 90 L300 100 L350 60 L400 48 L400 200 L0 200 Z"/>
-                <path class="art-line" d="M0 170 L50 150 L100 158 L150 120 L200 128 L250 90 L300 100 L350 60 L400 48"/>
-                <path class="art-line art-line--muted" d="M0 160 L50 162 L100 140 L150 146 L200 132 L250 136 L300 118 L350 122 L400 104"/>
-                <circle class="art-dot" cx="350" cy="60" r="5"/>
-              </svg>
-              <div class="project__body">
-                <p class="project__tag">Finanzas · Datos</p>
-                <h3>Análisis de portafolios de inversión</h3>
-                <p>Herramientas para analizar cómo se comportan distintos portafolios de inversión y comparar su riesgo y rendimiento.</p>
-                <!-- TODO: link al repositorio o demo del proyecto -->
-                <span class="project__link project__link--pending">Link próximamente</span>
-              </div>
-            </article>
-
-            <article class="project reveal">
-              <svg class="project__art" viewBox="0 0 400 200" aria-hidden="true">
-                <g class="art-edges">
-                  <line x1="60" y1="140" x2="140" y2="70"/><line x1="60" y1="140" x2="170" y2="150"/>
-                  <line x1="140" y1="70" x2="250" y2="60"/><line x1="170" y1="150" x2="250" y2="60"/>
-                  <line x1="170" y1="150" x2="290" y2="140"/><line x1="250" y1="60" x2="340" y2="100"/>
-                  <line x1="290" y1="140" x2="340" y2="100"/>
-                </g>
-                <g class="art-nodes">
-                  <circle cx="60" cy="140" r="9"/><circle cx="140" cy="70" r="9"/><circle cx="170" cy="150" r="9"/>
-                  <circle cx="250" cy="60" r="9"/><circle cx="290" cy="140" r="9"/>
-                  <circle class="art-dot" cx="340" cy="100" r="11"/>
-                </g>
-              </svg>
-              <div class="project__body">
-                <p class="project__tag">Grafos · Optimización</p>
-                <h3>Secuencia de materias con grafos</h3>
-                <p>Un modelo de grafos que representa las materias y sus requisitos para sugerir un orden adecuado para cursarlas.</p>
-                <!-- TODO: link al repositorio o demo del proyecto -->
-                <span class="project__link project__link--pending">Link próximamente</span>
-              </div>
-            </article>
-
-            <article class="project reveal">
-              <svg class="project__art" viewBox="0 0 400 200" aria-hidden="true">
-                <g class="art-bars">
-                  <rect x="40" y="90" width="26" height="90" rx="4"/><rect x="84" y="70" width="26" height="110" rx="4"/>
-                  <rect x="128" y="110" width="26" height="70" rx="4"/><rect x="172" y="60" width="26" height="120" rx="4"/>
-                  <rect x="216" y="120" width="26" height="60" rx="4"/><rect x="260" y="80" width="26" height="100" rx="4"/>
-                  <rect class="art-bar--hi" x="304" y="50" width="26" height="130" rx="4"/>
-                </g>
-                <path class="art-line" d="M30 130 C 90 60, 150 150, 210 100 S 320 60, 370 80"/>
-              </svg>
-              <div class="project__body">
-                <p class="project__tag">Impacto social · Estadística</p>
-                <h3>Patrones de sueño en el ITAM</h3>
-                <p>Estudio sobre los hábitos de sueño de los estudiantes del ITAM y su relación con la vida académica.</p>
-                <!-- TODO: link al repositorio, reporte o demo del proyecto -->
-                <span class="project__link project__link--pending">Link próximamente</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACTO ============ -->
-    <section class="section section--contact" id="contacto">
+    
+    <!-- ============ ACCESOS ============ -->
+    <section class="section section--tiles">
       <div class="wrap">
-        <div class="contact reveal">
-          <div class="contact__intro">
-            <span class="section__num section__num--light">04 · Contacto</span>
-            <h2>¿Platicamos?</h2>
-            <p>Si tienes un proyecto, una vacante o una idea, escríbeme.</p>
-          </div>
-          <a class="contact__mail" href="mailto:luisfernandoreyesalt@gmail.com">luisfernandoreyesalt@<wbr>gmail.com</a>
-          <ul class="contact__links">
-            <li><a href="https://www.linkedin.com/in/luisfer-reyes" target="_blank" rel="noopener"><span>LinkedIn</span><span class="mono">/in/luisfer-reyes ↗</span></a></li>
-            <li><a href="https://github.com/LuisRyes" target="_blank" rel="noopener"><span>GitHub</span><span class="mono">/LuisRyes ↗</span></a></li>
-          </ul>
-        </div>
+        <ul class="tiles">
+          <li class="reveal"><a class="tile" href="sobre-mi.html">
+            <span class="tile__num">01</span>
+            <span class="tile__title">Sobre mí</span>
+            <span class="tile__desc">Dos carreras, DataLab y lo que hago fuera del aula.</span>
+            <span class="tile__arrow" aria-hidden="true">→</span>
+          </a></li>
+          <li class="reveal"><a class="tile" href="curriculum.html">
+            <span class="tile__num">02</span>
+            <span class="tile__title">Currículum</span>
+            <span class="tile__desc">Experiencia, reconocimientos, certificados y habilidades.</span>
+            <span class="tile__arrow" aria-hidden="true">→</span>
+          </a></li>
+          <li class="reveal"><a class="tile" href="proyectos.html">
+            <span class="tile__num">03</span>
+            <span class="tile__title">Proyectos</span>
+            <span class="tile__desc">Portafolios de inversión, grafos y un estudio de sueño.</span>
+            <span class="tile__arrow" aria-hidden="true">→</span>
+          </a></li>
+          <li class="reveal"><a class="tile tile--accent" href="contacto.html">
+            <span class="tile__num">04</span>
+            <span class="tile__title">Contacto</span>
+            <span class="tile__desc">Correo, LinkedIn y GitHub.</span>
+            <span class="tile__arrow" aria-hidden="true">→</span>
+          </a></li>
+        </ul>
       </div>
     </section>
 
@@ -349,10 +125,10 @@
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
       <p>© <span id="year">2026</span> Luis Fernando Reyes Altamirano</p>
-      <a href="#inicio">Volver arriba ↑</a>
+      <a href="#contenido">Volver arriba ↑</a>
     </div>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
