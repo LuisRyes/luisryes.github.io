@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luis Fernando Reyes Altamirano · Finanzas y Ciencia de Datos</title>
+  <meta name="description" content="Luis Fernando Reyes Altamirano, estudiante de Dirección Financiera y Ciencia de Datos en el ITAM. Currículum, proyectos y contacto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Principal">
+      <a class="nav__brand" href="#inicio">LF Reyes</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      <ul class="nav__links" id="menu">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#curriculum">Currículum</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- INICIO -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="eyebrow">ITAM · Ciudad de México</p>
+          <h1>Luis Fernando Reyes Altamirano</h1>
+          <p class="hero__lead">
+            Estudio Dirección Financiera y Ciencia de Datos al mismo tiempo.
+            Me interesa el punto donde se cruzan: usar datos y código para
+            entender mejor cómo se mueve el dinero.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#proyectos">Ver proyectos</a>
+            <a class="btn" href="#contacto">Contactarme</a>
+          </div>
+        </div>
+        <!-- TODO: agregar foto. Guardarla como img/foto.jpg y reemplazar este div por:
+             <img class="hero__photo" src="img/foto.jpg" alt="Luis Fernando Reyes Altamirano"> -->
+        <div class="hero__photo hero__photo--placeholder" aria-hidden="true">LF</div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="section" id="sobre-mi">
+      <div class="wrap">
+        <h2 class="section__title">Sobre mí</h2>
+        <div class="about">
+          <div class="about__text">
+            <p>
+              Llevo dos licenciaturas en paralelo en el ITAM: Dirección Financiera
+              desde 2023 y Ciencia de Datos desde 2024. Hoy presido DataLab ITAM,
+              el grupo estudiantil donde armamos proyectos de datos con equipos
+              de distintas carreras, y doy laboratorios de Fundamentos de Finanzas.
+            </p>
+            <p>
+              Dar clase me enseñó a explicar cosas complicadas sin rodeos, y
+              DataLab a coordinar gente para que los proyectos salgan a tiempo.
+              Fuera de la escuela juego fútbol, entreno Muay Thai y MMA, voy al
+              gimnasio y salgo a correr.
+            </p>
+            <!-- TODO: si Luis quiere, reemplazar estos dos párrafos por un "sobre mí" escrito por él (2-3 líneas). -->
+          </div>
+          <ul class="facts">
+            <li><span class="facts__num">2</span><span>licenciaturas en curso</span></li>
+            <li><span class="facts__num">4</span><span>reconocimientos académicos</span></li>
+            <li><span class="facts__num">B2</span><span>inglés, Cambridge</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRÍCULUM -->
+    <section class="section section--alt" id="curriculum">
+      <div class="wrap">
+        <h2 class="section__title">Currículum</h2>
+
+        <div class="cv">
+          <!-- Educación -->
+          <div class="cv__block">
+            <h3 class="cv__heading">Educación</h3>
+
+            <article class="entry">
+              <div class="entry__meta">2023 – actualidad</div>
+              <div>
+                <h4>Instituto Tecnológico Autónomo de México (ITAM)</h4>
+                <p class="entry__role">Licenciatura en Dirección Financiera · desde agosto 2023</p>
+                <p class="entry__role">Licenciatura en Ciencia de Datos · desde enero 2024</p>
+              </div>
+            </article>
+
+            <article class="entry">
+              <div class="entry__meta">Reconocimientos</div>
+              <ul class="entry__list">
+                <li>Reconocimiento a los Mejores Promedios del Departamento de Negocios, ITAM (abril 2026)</li>
+                <li>Medalla de Bronce, Olimpiada de Economía y Finanzas (2023)</li>
+                <li>Medalla de Plata, Olimpiada de Economía y Finanzas (2022)</li>
+                <li>Primer lugar, Math Fest ITAM (2022)</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <div class="entry__meta">Cursos</div>
+              <ul class="entry__list">
+                <li>Gestión de Proyectos y Fundamentos de metodología Agile, Santander Open Academy (julio 2025)</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Experiencia -->
+          <div class="cv__block">
+            <h3 class="cv__heading">Experiencia</h3>
+
+            <article class="entry">
+              <div class="entry__meta">Ene 2026 – actualidad</div>
+              <div>
+                <h4>Instructor de Laboratorio</h4>
+                <p class="entry__role">ITAM · Laboratorios de Fundamentos de Finanzas</p>
+                <ul class="entry__list">
+                  <li>Doy laboratorios sobre valuación de activos, conversión de tasas y cálculo de bonos, aterrizando los conceptos en ejercicios prácticos.</li>
+                  <li>Resuelvo dudas técnicas del grupo para que todos dominen la valuación de bonos y acciones.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="entry">
+              <div class="entry__meta">Ago 2025 – actualidad</div>
+              <div>
+                <h4>Presidente</h4>
+                <p class="entry__role">DataLab ITAM</p>
+                <ul class="entry__list">
+                  <li>Dirijo la mesa directiva y coordino equipos multidisciplinarios con flujos ágiles para entregar los proyectos a tiempo.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="entry">
+              <div class="entry__meta">Feb 2025 – actualidad</div>
+              <div>
+                <h4>Desarrollador de Proyectos</h4>
+                <p class="entry__role">DataLab ITAM</p>
+                <ul class="entry__list">
+                  <li>Colaboro en el desarrollo de herramientas para análisis de portafolios de inversión, modelos de grafos para la secuencia de materias y un estudio sobre patrones de sueño de estudiantes del ITAM.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="entry">
+              <div class="entry__meta">Jun – Jul 2024</div>
+              <div>
+                <h4>Asistente de Proyecto</h4>
+                <p class="entry__role">Oficina ExITAM</p>
+                <ul class="entry__list">
+                  <li>Participé en campañas telefónicas para actualizar la base de datos de egresados.</li>
+                  <li>Capturé y validé información en sistemas internos para mantener los registros confiables.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- Habilidades -->
+          <div class="cv__block">
+            <h3 class="cv__heading">Habilidades</h3>
+            <div class="skills">
+              <div>
+                <h4>Programación y datos</h4>
+                <ul class="tags">
+                  <li>Python</li><li>Java</li><li>SQL</li><li>HTML</li><li>Docker</li><li>Git</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Finanzas</h4>
+                <ul class="tags">
+                  <li>Valuación de bonos</li><li>Valuación de acciones</li><li>Conversión de tasas</li><li>Análisis de portafolios</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Idiomas</h4>
+                <ul class="tags">
+                  <li>Español · nativo</li><li>Inglés · B2 Cambridge</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="section" id="proyectos">
+      <div class="wrap">
+        <h2 class="section__title">Proyectos</h2>
+        <p class="section__intro">Proyectos en los que he trabajado con DataLab ITAM.</p>
+
+        <div class="cards">
+          <article class="card">
+            <p class="card__tag">Finanzas · Datos</p>
+            <h3>Análisis de portafolios de inversión</h3>
+            <p>Herramientas para analizar cómo se comportan distintos portafolios de inversión y comparar su riesgo y rendimiento.</p>
+            <!-- TODO: link al repositorio o demo del proyecto -->
+            <span class="card__link card__link--pending">Link próximamente</span>
+          </article>
+
+          <article class="card">
+            <p class="card__tag">Grafos · Optimización</p>
+            <h3>Secuencia de materias con grafos</h3>
+            <p>Un modelo de grafos que representa las materias y sus requisitos para sugerir un orden adecuado para cursarlas.</p>
+            <!-- TODO: link al repositorio o demo del proyecto -->
+            <span class="card__link card__link--pending">Link próximamente</span>
+          </article>
+
+          <article class="card">
+            <p class="card__tag">Impacto social · Estadística</p>
+            <h3>Patrones de sueño en el ITAM</h3>
+            <p>Estudio sobre los hábitos de sueño de los estudiantes del ITAM y su relación con la vida académica.</p>
+            <!-- TODO: link al repositorio, reporte o demo del proyecto -->
+            <span class="card__link card__link--pending">Link próximamente</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section section--contact" id="contacto">
+      <div class="wrap">
+        <h2 class="section__title">Contacto</h2>
+        <p class="section__intro">Si quieres platicar de un proyecto, una vacante o una idea, escríbeme.</p>
+        <ul class="contact">
+          <li>
+            <span class="contact__label">Correo</span>
+            <a href="mailto:luisfernandoreyesalt@gmail.com">luisfernandoreyesalt@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact__label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/luisfer-reyes" target="_blank" rel="noopener">linkedin.com/in/luisfer-reyes</a>
+          </li>
+          <li>
+            <span class="contact__label">GitHub</span>
+            <a href="https://github.com/LuisRyes" target="_blank" rel="noopener">github.com/LuisRyes</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Luis Fernando Reyes Altamirano</p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
